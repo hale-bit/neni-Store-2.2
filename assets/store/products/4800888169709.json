@@ -1,0 +1,16 @@
+{
+  "isSample": false,
+  "imageId": "img_mx70a37dzcunfi",
+  "name": "Sunsilk 15mL Shampoo",
+  "categoryId": "cat_personal-care",
+  "subcategoryId": "sub_shampoo-conditioner",
+  "sku": "4800888169709",
+  "price": 9,
+  "stock": 20,
+  "availability": "available",
+  "description": "Sunsilk Strong and Long Shampoo",
+  "image": "assets/images/4800888169709.webp",
+  "id": "p_mx70a37sr6ys7q",
+  "createdAt": "2026-12-03T03:39:21.160Z",
+  "updatedAt": "2026-12-03T03:39:21.160Z"
+}

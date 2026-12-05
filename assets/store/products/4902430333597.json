@@ -1,0 +1,16 @@
+{
+  "isSample": false,
+  "imageId": "img_mx71z0f5mjudsl",
+  "name": "Head & Shoulders 12mL Shampoo",
+  "categoryId": "cat_personal-care",
+  "subcategoryId": "sub_shampoo-conditioner",
+  "sku": "4902430333597",
+  "price": 9,
+  "stock": 20,
+  "availability": "available",
+  "description": "Anti-Dandruff Shampoo Cool Method",
+  "image": "assets/images/4902430333597.png",
+  "id": "p_mx71w9oikwvg1u",
+  "createdAt": "2026-12-03T04:24:35.586Z",
+  "updatedAt": "2026-12-03T04:26:43.588Z"
+}

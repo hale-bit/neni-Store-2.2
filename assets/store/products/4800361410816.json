@@ -1,0 +1,16 @@
+{
+  "isSample": false,
+  "imageId": "img_mx702kgto7cy3y",
+  "name": "Nestle Bear Brand 33g",
+  "categoryId": "cat_drinks",
+  "subcategoryId": "sub_milk-milk-powder",
+  "sku": "4800361410816",
+  "price": 15,
+  "stock": 20,
+  "availability": "available",
+  "description": "Fortified Powered Milk Drink",
+  "image": "assets/images/4800361410816.webp",
+  "id": "p_mx702kh8o9rjo0",
+  "createdAt": "2026-12-03T03:33:30.284Z",
+  "updatedAt": "2026-12-03T03:33:30.284Z"
+}

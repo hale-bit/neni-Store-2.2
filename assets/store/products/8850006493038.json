@@ -1,0 +1,16 @@
+{
+  "isSample": false,
+  "imageId": "img_mx710kwcdasthm",
+  "name": "Palmolive Aloe Vera 15mL Shampoo + Conditioner",
+  "categoryId": "cat_personal-care",
+  "subcategoryId": "sub_shampoo-conditioner",
+  "sku": "8850006493038",
+  "price": 9,
+  "stock": 20,
+  "availability": "available",
+  "description": "Palmolive Naturals Ultra Smooth Aloe Vera",
+  "image": "assets/images/8850006493038.jpg",
+  "id": "p_mx710kwi5zeskl",
+  "createdAt": "2026-12-03T03:59:57.138Z",
+  "updatedAt": "2026-12-03T03:59:57.138Z"
+}

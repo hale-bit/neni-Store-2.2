@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neni Store</title>
+  <meta name="description" content="Neni Store: your neighborhood essentials, delivered or ready for pickup.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4a37'/%3E%3Ctext x='16' y='22.5' font-family='Arial,sans-serif' font-size='18' font-weight='700' text-anchor='middle' fill='white'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ICON SPRITE (used everywhere with <svg class="icon"><use href="#icon-name"/></svg>) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+      <symbol id="icon-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+      <symbol id="icon-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+      <symbol id="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6.1A10.6 10.6 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3.2 4"/><path d="M6.6 6.7A16.6 16.6 0 0 0 2 12s3.5 6 10 6a10 10 0 0 0 4.2-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+      <symbol id="icon-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+      <symbol id="icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></symbol>
+      <symbol id="icon-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></symbol>
+      <symbol id="icon-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+      <symbol id="icon-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1-5h14l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></symbol>
+      <symbol id="icon-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="icon-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol>
+      <symbol id="icon-x-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+      <symbol id="icon-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+      <symbol id="icon-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+      <symbol id="icon-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></symbol>
+      <symbol id="icon-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 12h6M9 16h4"/></symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="icon-trending-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+      <symbol id="icon-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/></symbol>
+      <symbol id="icon-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5v16h4"/><path d="M16 8l4 4-4 4"/><path d="M20 12H9"/></symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="icon-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2z"/></symbol>
+      <symbol id="icon-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></symbol>
+      <symbol id="icon-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.5 14.2c3 .2 5 2 5 5.8"/></symbol>
+      <symbol id="icon-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14 4l2-2"/><path d="M20 20v-5h-5"/></symbol>
+    </defs>
+  </svg>
+
+  <noscript>
+    <p style="padding:24px;font-family:sans-serif">Neni Store needs JavaScript to run. Please enable JavaScript in your browser.</p>
+  </noscript>
+
+  <div id="app">
+
+    <!-- ===================================================================
+         LOGIN  (Canva page 6)
+         =================================================================== -->
+    <section class="view view--login" id="view-login" data-view="login" hidden>
+      <div class="login">
+        <div class="login__brand">
+          <div class="brand-mark">N</div>
+          <p class="login__brand-name">Neni Store</p>
+          <p class="login__tagline">Find joy in the little things.</p>
+        </div>
+
+        <div class="login__panel">
+          <div class="login__card">
+
+            <!-- LOG IN -->
+            <div id="login-mode">
+              <p class="eyebrow">Welcome back</p>
+              <h1 id="login-title">Log in to Neni Store</h1>
+              <p class="login__lead">Log in to shop, track your orders, or manage the store.</p>
+
+              <form id="login-form" novalidate aria-labelledby="login-title">
+                <div class="field">
+                  <label for="login-email">Username or email</label>
+                  <input type="text" id="login-email" name="username" autocomplete="username" placeholder="Enter your username or email" autocapitalize="none" spellcheck="false" required>
+                  <p class="field-error" data-error-for="login-email" role="alert"></p>
+                </div>
+
+                <div class="field">
+                  <label for="login-password">Password</label>
+                  <div class="input-group">
+                    <input type="password" id="login-password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+                    <button type="button" class="input-group__btn" id="btn-toggle-password" aria-label="Show password" aria-pressed="false">
+                      <svg class="icon" aria-hidden="true"><use id="password-toggle-icon" href="#icon-eye"/></svg>
+                    </button>
+                  </div>
+                  <p class="field-error" data-error-for="login-password" role="alert"></p>
+                </div>
+
+                <p class="form-error" id="login-error" role="alert" hidden></p>
+                <button type="submit" class="btn btn--primary btn--block" id="btn-login">Log in</button>
+              </form>
+
+              <p class="login__switch">New to Neni Store? <button type="button" class="btn btn--text" id="btn-show-register">Create an account</button></p>
+
+              <div class="login__guest">
+                <button type="button" class="btn btn--outline btn--block" id="btn-continue-guest">Continue without an account</button>
+              </div>
+            </div>
+
+            <!-- CREATE ACCOUNT (username + password only, no email needed) -->
+            <div id="register-mode" hidden>
+              <p class="eyebrow">New customer</p>
+              <h1 id="register-title">Create your account</h1>
+              <p class="login__lead">Choose a username and a password. You don't need an email address.</p>
+
+              <form id="register-form" novalidate aria-labelledby="register-title">
+                <div class="field">
+                  <label for="reg-username">Username</label>
+                  <input type="text" id="reg-username" name="new-username" autocomplete="username" maxlength="20" placeholder="Choose a username" autocapitalize="none" spellcheck="false" required>
+                  <p class="form-hint">3 to 20 characters: letters, numbers, underscore or dot.</p>
+                  <p class="field-error" data-error-for="reg-username" role="alert"></p>
+                </div>
+
+                <div class="field">
+                  <label for="reg-password">Password</label>
+                  <div class="input-group">
+                    <input type="password" id="reg-password" name="new-password" autocomplete="new-password" placeholder="Create a password" required>
+                    <button type="button" class="input-group__btn" id="btn-toggle-reg-password" aria-label="Show password" aria-pressed="false">
+                      <svg class="icon" aria-hidden="true"><use id="reg-password-toggle-icon" href="#icon-eye"/></svg>
+                    </button>
+                  </div>
+                  <p class="form-hint">At least 8 characters, with a letter and a number.</p>
+                  <p class="field-error" data-error-for="reg-password" role="alert"></p>
+                </div>
+
+                <div class="field">
+                  <label for="reg-confirm">Confirm password</label>
+                  <input type="password" id="reg-confirm" name="confirm-password" autocomplete="new-password" placeholder="Type your password again" required>
+                  <p class="field-error" data-error-for="reg-confirm" role="alert"></p>
+                </div>
+
+                <p class="form-error" id="register-error" role="alert" hidden></p>
+                <button type="submit" class="btn btn--primary btn--block" id="btn-register">Create account</button>
+              </form>
+
+              <p class="login__switch">Already have an account? <button type="button" class="btn btn--text" id="btn-show-login">Log in</button></p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CUSTOMER SHELL  (Canva pages 1 to 4)
+         =================================================================== -->
+    <div class="shell shell--customer" id="customer-shell" hidden>
+
+      <div class="announcement-bar" role="note">
+        <p>A little something for everyone. <strong>Delivering around Quezon City only!</strong></p>
+      </div>
+
+      <header class="site-header">
+        <div class="container site-header__inner">
+          <a class="brand" href="#/home" aria-label="Neni Store home">
+            <span class="brand__name">Neni Store</span>
+          </a>
+
+          <form class="header-search" id="header-search-form" role="search" autocomplete="off">
+            <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+            <input type="search" id="header-search" placeholder="Search for something good..." aria-label="Search products">
+          </form>
+
+          <div class="header-actions">
+            <nav class="site-nav" id="site-nav" aria-label="Main">
+              <a class="header-user" id="header-user" href="#/account-settings" hidden></a>
+              <button type="button" class="btn btn--ghost btn--sm" id="btn-explore-categories">
+                <svg class="icon" aria-hidden="true"><use href="#icon-grid"/></svg>
+                <span>Explore categories</span>
+              </button>
+              <a class="site-nav__link" href="#/orders" id="link-my-orders">My Orders</a>
+              <button type="button" class="btn btn--ghost btn--sm" id="btn-logout-customer">
+                <svg class="icon" aria-hidden="true"><use href="#icon-logout"/></svg>
+                <span>Log out</span>
+              </button>
+            </nav>
+
+            <a class="cart-link" href="#/cart" id="link-cart" aria-label="Cart">
+              <svg class="icon" aria-hidden="true"><use href="#icon-bag"/></svg>
+              <span class="cart-link__label">Cart</span>
+              <span class="cart-count" id="cart-count">0</span>
+            </a>
+
+            <button type="button" class="btn btn--primary btn--sm" id="btn-guest-login" hidden>
+              <span>Log in</span>
+            </button>
+
+            <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+              <svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category tabs (filled by JS from the shared category list; shown on the home view only) -->
+        <nav class="category-nav" id="category-nav" aria-label="Product categories">
+          <div class="container">
+            <div class="category-tabs" id="category-tabs"></div>
+            <div class="subcategory-tabs" id="subcategory-tabs" aria-label="Subcategories" hidden></div>
+          </div>
+        </nav>
+      </header>
+
+      <main class="site-main" id="customer-main">
+
+        <!-- HOME (Canva page 1) -->
+        <section class="view" id="view-home" data-view="home" hidden>
+          <div class="container">
+            <section class="hero" aria-label="Neni Store holiday message">
+              <img class="hero__image" src="assets/store/Design/homepage_heading.png" alt="We wish you a Merry Christmas and a Happy New Year from Neni Store">
+            </section>
+
+            <ul class="perks">
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-truck"/></svg><span>Delivery around Quezon City</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-sparkle"/></svg><span>Finds for every lifestyle</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-store"/></svg><span>Easy, everyday shopping</span></li>
+            </ul>
+
+            <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+              <div class="section-heading">
+                <h2 id="catalog-title">All products</h2>
+                <p class="section-heading__meta" id="catalog-count" aria-live="polite"></p>
+              </div>
+              <div class="product-grid" id="product-grid"></div>
+              <div class="empty-state" id="catalog-empty" hidden>
+                <svg class="icon icon--xl" aria-hidden="true"><use href="#icon-search"/></svg>
+                <h3>No products found</h3>
+                <p>Try a different search or choose another category.</p>
+                <button type="button" class="btn btn--outline" id="btn-clear-filters">Clear search and filters</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- PRODUCT DETAILS (Canva page 4) -->
+        <section class="view" id="view-product" data-view="product" hidden>
+          <div class="container">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="#/home">Home</a><span aria-hidden="true">/</span><a href="#/home">Products</a><span aria-hidden="true">/</span><strong id="pd-breadcrumb-name"></strong>
+            </nav>
+
+            <div class="product-detail" id="product-detail">
+              <div class="product-detail__media">
+                <span class="badge" id="pd-badge"></span>
+                <img id="pd-image" src="" alt="">
+              </div>
+
+              <div class="product-detail__info">
+                <p class="eyebrow eyebrow--accent" id="pd-category"></p>
+                <h1 id="pd-name"></h1>
+                <p class="product-detail__meta">
+                  <span id="pd-sku"></span>
+                  <span class="stock-pill" id="pd-stock"></span>
+                </p>
+                <p class="product-detail__price" id="pd-price"></p>
+                <p class="product-detail__note">Availability may change. Stock is checked again when you place your order.</p>
+                <p class="product-detail__desc" id="pd-description"></p>
+
+                <div class="purchase-row">
+                  <div class="qty" role="group" aria-label="Quantity">
+                    <button type="button" class="qty__btn" id="pd-qty-minus" aria-label="Decrease quantity"><svg class="icon" aria-hidden="true"><use href="#icon-minus"/></svg></button>
+                    <input type="number" class="qty__input" id="pd-qty" min="1" value="1" inputmode="numeric" aria-label="Quantity">
+                    <button type="button" class="qty__btn" id="pd-qty-plus" aria-label="Increase quantity"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+                  </div>
+                  <button type="button" class="btn btn--accent" id="pd-add-to-cart">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-bag"/></svg>
+                    <span>Add to cart</span>
+                  </button>
+                  <button type="button" class="btn btn--outline" id="pd-buy-now">Buy now</button>
+                </div>
+                <p class="form-hint" id="pd-qty-hint" aria-live="polite"></p>
+
+                <a class="btn btn--text" href="#/home" id="pd-back">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-chevron-left"/></svg>
+                  <span>Back to Products</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="empty-state" id="product-not-found" hidden>
+              <svg class="icon icon--xl" aria-hidden="true"><use href="#icon-box"/></svg>
+              <h2>This product is no longer available</h2>
+              <p>It may have been removed from the store.</p>
+              <a class="btn btn--primary" href="#/home">Back to Products</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- CART ("Your items") -->
+        <section class="view" id="view-cart" data-view="cart" hidden>
+          <div class="container">
+            <ol class="steps" aria-label="Checkout progress">
+              <li class="is-current" aria-current="step">Your cart</li>
+              <li>Place an order</li>
+            </ol>
+            <header class="page-heading">
+              <h1>Your cart</h1>
+              <p id="cart-heading-text"></p>
+            </header>
+
+            <div class="cart-layout" id="cart-layout">
+              <div class="cart-main">
+                <ul class="cart-list" id="cart-list"></ul>
+                <div class="notice-list" id="cart-notices" aria-live="polite"></div>
+              </div>
+
+              <aside class="summary-card" aria-labelledby="cart-summary-title">
+                <h2 id="cart-summary-title">Order summary</h2>
+                <dl class="summary-rows">
+                  <div><dt>Total items</dt><dd id="cart-total-qty">0</dd></div>
+                  <div><dt>Subtotal</dt><dd id="cart-subtotal">₱0.00</dd></div>
+                  <div class="summary-rows__total"><dt>Total</dt><dd id="cart-total">₱0.00</dd></div>
+                </dl>
+                <p class="form-hint">Delivery fee, if any, is shown at checkout.</p>
+                <button type="button" class="btn btn--primary btn--block" id="btn-proceed-checkout">Proceed to checkout</button>
+                <a class="btn btn--outline btn--block" href="#/home" id="btn-continue-shopping">Continue shopping</a>
+              </aside>
+            </div>
+
+            <div class="empty-state" id="cart-empty" hidden>
+              <svg class="icon icon--xl" aria-hidden="true"><use href="#icon-bag"/></svg>
+              <h2>Your cart is empty</h2>
+              <p>Add something you like and it will show up here.</p>
+              <a class="btn btn--primary" href="#/home">Start shopping</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- CHECKOUT (Canva page 2) -->
+        <section class="view" id="view-checkout" data-view="checkout" hidden>
+          <div class="container">
+            <ol class="steps" aria-label="Checkout progress">
+              <li><a href="#/cart">Your cart</a></li>
+              <li class="is-current" aria-current="step">Place an order</li>
+            </ol>
+            <header class="page-heading page-heading--split">
+              <div>
+                <h1>Almost there!</h1>
+                <p>A few details and your neighborhood essentials are on their way.</p>
+              </div>
+              <p class="pill pill--info">
+                <svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg>
+                <span>Pay on delivery or at the store</span>
+              </p>
+            </header>
+
+            <form class="checkout-layout" id="checkout-form" novalidate>
+              <div class="checkout-main">
+
+                <section class="card" aria-labelledby="co-details-title">
+                  <h2 class="card__title" id="co-details-title"><span class="step-num">1</span>Your details</h2>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="co-name">Full name <span class="req" aria-hidden="true">*</span></label>
+                      <input type="text" id="co-name" name="name" autocomplete="name" placeholder="e.g. Maria Santos" maxlength="80" required>
+                      <p class="field-error" data-error-for="co-name" role="alert"></p>
+                    </div>
+                    <div class="field">
+                      <label for="co-phone">Contact number <span class="req" aria-hidden="true">*</span></label>
+                      <input type="tel" id="co-phone" name="phone" autocomplete="tel" placeholder="e.g. 0917 123 4567" maxlength="20" required>
+                      <p class="field-error" data-error-for="co-phone" role="alert"></p>
+                    </div>
+                    <div class="field field--wide">
+                      <label for="co-email">Email address <span class="req" aria-hidden="true">*</span></label>
+                      <input type="email" id="co-email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="120" required>
+                      <p class="field-error" data-error-for="co-email" role="alert"></p>
+                    </div>
+                    <div class="field field--wide" id="co-address-field">
+                      <label for="co-address">Delivery address <span class="req" id="co-address-req" aria-hidden="true">*</span></label>
+                      <textarea id="co-address" name="address" rows="3" autocomplete="street-address" placeholder="House/unit no., street, barangay, Quezon City" maxlength="250"></textarea>
+                      <p class="form-hint" id="co-address-hint">Required for Cash on Delivery.</p>
+                      <p class="field-error" data-error-for="co-address" role="alert"></p>
+                    </div>
+                    <div class="field field--wide">
+                      <label for="co-notes">Order notes <span class="optional">(optional)</span></label>
+                      <textarea id="co-notes" name="notes" rows="2" placeholder="Anything we should know?" maxlength="250"></textarea>
+                      <p class="field-error" data-error-for="co-notes" role="alert"></p>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="card" aria-labelledby="co-payment-title">
+                  <h2 class="card__title" id="co-payment-title"><span class="step-num">2</span>Payment method</h2>
+                  <fieldset class="option-list">
+                    <legend class="sr-only">Payment method</legend>
+                    <label class="option" for="pay-cod">
+                      <input type="radio" name="payment" id="pay-cod" value="cod" checked>
+                      <span class="option__icon"><svg class="icon" aria-hidden="true"><use href="#icon-truck"/></svg></span>
+                      <span class="option__text"><strong>Cash on Delivery</strong><small>Pay in cash when your order arrives.</small></span>
+                    </label>
+                    <label class="option" for="pay-pickup">
+                      <input type="radio" name="payment" id="pay-pickup" value="pickup">
+                      <span class="option__icon"><svg class="icon" aria-hidden="true"><use href="#icon-store"/></svg></span>
+                      <span class="option__text"><strong>Store Pickup / Pay at Store</strong><small>Pick up your order and pay at the store.</small></span>
+                    </label>
+                  </fieldset>
+                  <p class="field-error" data-error-for="payment" role="alert"></p>
+                  <p class="notice notice--info" id="pickup-note" hidden>
+                    <svg class="icon" aria-hidden="true"><use href="#icon-map-pin"/></svg>
+                    <span>Store pickup location: Dali store, Quezon City, Metro Manila. Please present your e-receipt when receiving your items.</span>
+                  </p>
+                </section>
+              </div>
+
+              <aside class="summary-card" aria-labelledby="co-summary-title">
+                <div class="summary-card__head">
+                  <h2 id="co-summary-title">Product overview</h2>
+                  <span class="pill" id="checkout-item-count">0 items</span>
+                </div>
+                <ul class="summary-list" id="checkout-items"></ul>
+                <div class="notice-list" id="checkout-notices" aria-live="polite"></div>
+                <dl class="summary-rows">
+                  <div><dt>Subtotal</dt><dd id="checkout-subtotal">₱0.00</dd></div>
+                  <div><dt>Delivery fee</dt><dd id="checkout-delivery-fee">₱0.00</dd></div>
+                  <div class="summary-rows__total"><dt>Total</dt><dd id="checkout-total">₱0.00</dd></div>
+                </dl>
+                <p class="form-error" id="checkout-error" role="alert" hidden></p>
+                <button type="submit" class="btn btn--primary btn--block" id="btn-place-order">Place order</button>
+                <a class="btn btn--text btn--block" href="#/cart">Edit cart</a>
+              </aside>
+            </form>
+          </div>
+        </section>
+
+        <!-- ORDER CONFIRMATION -->
+        <section class="view" id="view-confirmation" data-view="confirmation" hidden>
+          <div class="container container--narrow">
+            <div class="card confirmation">
+              <span class="confirmation__icon"><svg class="icon icon--xl" aria-hidden="true"><use href="#icon-check-circle"/></svg></span>
+              <h1>Order placed</h1>
+              <p>Thank you! We have received your order. Keep your order ID as your e-receipt.</p>
+              <dl class="detail-list">
+                <div><dt>Order ID</dt><dd id="conf-order-id"></dd></div>
+                <div><dt>Total</dt><dd id="conf-total"></dd></div>
+                <div><dt>Payment method</dt><dd id="conf-payment"></dd></div>
+                <div><dt>Status</dt><dd><span class="status-badge" id="conf-status"></span></dd></div>
+              </dl>
+              <p class="notice notice--info">
+                <svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg>
+                <span>No online payment was taken. You will pay in cash on delivery or at the store, depending on the method you chose.</span>
+              </p>
+              <div class="button-row">
+                <a class="btn btn--primary" id="conf-track" href="#/orders">Track this order</a>
+                <a class="btn btn--outline" href="#/home">Continue shopping</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MY ORDERS -->
+        <section class="view" id="view-orders" data-view="orders" hidden>
+          <div class="container">
+            <header class="page-heading">
+              <h1>My orders</h1>
+              <p>Open an order to follow its progress.</p>
+            </header>
+            <ul class="order-list" id="orders-list"></ul>
+            <div class="empty-state" id="orders-empty" hidden>
+              <svg class="icon icon--xl" aria-hidden="true"><use href="#icon-clipboard"/></svg>
+              <h2>No orders yet</h2>
+              <p>When you place an order, it will show up here.</p>
+              <a class="btn btn--primary" href="#/home">Start shopping</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACCOUNT SETTINGS -->
+        <section class="view" id="view-account-settings" data-view="account-settings" hidden>
+          <div class="container container--narrow">
+            <header class="page-heading">
+              <p class="eyebrow">Your account</p>
+              <h1>Account settings</h1>
+              <p>Update your details and choose your preferred theme.</p>
+            </header>
+
+            <form class="card account-settings" id="account-settings-form" novalidate>
+              <div class="field">
+                <label for="account-full-name">Name</label>
+                <input type="text" id="account-full-name" name="fullName" autocomplete="name" maxlength="80" required>
+                <p class="field-error" data-error-for="account-full-name" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="account-address">Default address</label>
+                <textarea id="account-address" name="defaultAddress" rows="3" autocomplete="street-address" maxlength="250"></textarea>
+                <p class="field-error" data-error-for="account-address" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="account-phone">Number</label>
+                <input type="tel" id="account-phone" name="phone" autocomplete="tel" maxlength="20" placeholder="e.g. 0917 123 4567">
+                <p class="field-error" data-error-for="account-phone" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="account-email">Email address</label>
+                <input type="email" id="account-email" name="email" autocomplete="email" maxlength="120" required>
+                <p class="field-error" data-error-for="account-email" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="account-theme">Theme settings</label>
+                <select id="account-theme" name="theme">
+                  <option value="light">Light theme</option>
+                  <option value="dark">Dark theme</option>
+                </select>
+              </div>
+              <p class="form-error" id="account-settings-error" role="alert" hidden></p>
+              <button type="submit" class="btn btn--primary">Save settings</button>
+            </form>
+
+            <section class="card account-settings__delete" aria-labelledby="account-delete-title">
+              <h2 id="account-delete-title">Delete this account</h2>
+              <p>Your account will be removed. Past order records will be retained by the store and will not be accessible through this account.</p>
+              <button type="button" class="btn btn--danger-outline" id="btn-delete-own-account">Delete this account</button>
+            </section>
+          </div>
+        </section>
+
+        <!-- ORDER TRACKING (Canva page 3, status-based) -->
+        <section class="view" id="view-tracking" data-view="tracking" hidden>
+          <div class="container">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="#/orders">My orders</a><span aria-hidden="true">/</span><strong id="tr-breadcrumb-id"></strong>
+            </nav>
+
+            <div id="tracking-content">
+              <header class="page-heading">
+                <p class="eyebrow">Your order journey</p>
+                <h1>Track your order</h1>
+                <p>Follow your order and keep your receipt close at hand.</p>
+              </header>
+
+              <div class="tracking-layout">
+                <section class="card" aria-labelledby="tr-status-label">
+                  <p class="eyebrow" id="tr-status-label">Order status</p>
+                  <div class="status-hero">
+                    <span class="status-hero__icon"><svg class="icon" aria-hidden="true"><use href="#icon-truck"/></svg></span>
+                    <div>
+                      <p class="status-hero__title" id="tr-status-title"></p>
+                      <p class="status-hero__desc" id="tr-status-desc"></p>
+                    </div>
+                  </div>
+                  <div class="info-row">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-map-pin"/></svg>
+                    <div>
+                      <p class="info-row__label" id="tr-address-label">Delivering to</p>
+                      <p id="tr-address"></p>
+                    </div>
+                  </div>
+                  <ol class="timeline" id="tracking-timeline"></ol>
+                </section>
+
+                <section class="card" aria-labelledby="tr-details-title">
+                  <div class="summary-card__head">
+                    <h2 id="tr-details-title">Order details</h2>
+                    <span class="status-badge" id="tr-status-badge"></span>
+                  </div>
+                  <dl class="detail-list">
+                    <div><dt>Order ID</dt><dd id="tr-order-id"></dd></div>
+                    <div><dt>Order date</dt><dd id="tr-date"></dd></div>
+                    <div><dt>Payment method</dt><dd id="tr-payment"></dd></div>
+                    <div id="tr-notes-row" hidden><dt>Order notes</dt><dd id="tr-notes"></dd></div>
+                  </dl>
+                  <ul class="summary-list" id="tr-items"></ul>
+                  <dl class="summary-rows">
+                    <div><dt>Subtotal</dt><dd id="tr-subtotal"></dd></div>
+                    <div><dt>Delivery fee</dt><dd id="tr-delivery-fee"></dd></div>
+                    <div class="summary-rows__total"><dt>Total</dt><dd id="tr-total"></dd></div>
+                  </dl>
+                  <p class="form-hint">Status updates are posted by the store. This is not live GPS tracking.</p>
+                </section>
+              </div>
+            </div>
+
+            <div class="empty-state" id="tracking-not-found" hidden>
+              <svg class="icon icon--xl" aria-hidden="true"><use href="#icon-clipboard"/></svg>
+              <h2>Order not found</h2>
+              <p>We could not find that order on your account.</p>
+              <a class="btn btn--primary" href="#/orders">Back to My orders</a>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="site-footer">
+        <div class="container site-footer__inner">
+          <p class="brand__name">Neni Store</p>
+          <p>Find joy in the little things.</p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ===================================================================
+         ADMIN SHELL  (Canva page 5)
+         =================================================================== -->
+    <div class="shell shell--admin" id="admin-shell" hidden>
+
+      <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin navigation">
+        <div class="admin-sidebar__top">
+          <div class="admin-brand">
+            <span class="brand-mark">N</span>
+            <div>
+              <p class="admin-brand__name">Neni Store</p>
+              <p class="admin-brand__sub">Admin workspace</p>
+            </div>
+          </div>
+          <p class="admin-nav__label">Workspace</p>
+          <nav class="admin-nav">
+            <a class="admin-nav__link" href="#/admin" data-nav="admin-dashboard"><svg class="icon" aria-hidden="true"><use href="#icon-dashboard"/></svg><span>Dashboard</span></a>
+            <a class="admin-nav__link" href="#/admin/products" data-nav="admin-products"><svg class="icon" aria-hidden="true"><use href="#icon-box"/></svg><span>Products</span></a>
+            <a class="admin-nav__link" href="#/admin/orders" data-nav="admin-orders"><svg class="icon" aria-hidden="true"><use href="#icon-clipboard"/></svg><span>Orders</span></a>
+            <a class="admin-nav__link" href="#/admin/accounts" data-nav="admin-accounts" id="nav-accounts" hidden><svg class="icon" aria-hidden="true"><use href="#icon-users"/></svg><span>Accounts</span></a>
+          </nav>
+        </div>
+        <div class="admin-sidebar__foot">
+          <p class="admin-sidebar__foot-title">Neni Store</p>
+          <p>Inventory overview &amp; store operations</p>
+        </div>
+      </aside>
+      <div class="admin-backdrop" id="admin-backdrop" hidden></div>
+
+      <div class="admin-content">
+        <header class="admin-topbar">
+          <button type="button" class="icon-btn admin-menu-btn" id="admin-nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="admin-sidebar">
+            <svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg>
+          </button>
+          <p class="admin-breadcrumb"><span>Neni Store</span><span aria-hidden="true">/</span><strong id="admin-breadcrumb-current">Dashboard</strong></p>
+          <div class="admin-topbar__right">
+            <span class="pill pill--info">
+              <svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg>
+              <span id="admin-role-label">Administrator</span>
+            </span>
+            <button type="button" class="icon-btn admin-theme-toggle" id="admin-theme-toggle" aria-label="Switch to light theme" title="Switch to light theme" aria-pressed="true">
+              <svg class="icon" aria-hidden="true"><use id="admin-theme-icon" href="#icon-sun"/></svg>
+            </button>
+            <button type="button" class="btn btn--outline btn--sm" id="btn-logout-admin">
+              <svg class="icon" aria-hidden="true"><use href="#icon-logout"/></svg>
+              <span>Log out</span>
+            </button>
+            <span class="avatar" id="admin-avatar" title="Administrator">NS</span>
+          </div>
+        </header>
+
+        <main class="admin-main" id="admin-main">
+
+          <!-- ADMIN: DASHBOARD -->
+          <section class="view" id="view-admin-dashboard" data-view="admin-dashboard" hidden>
+            <header class="admin-heading">
+              <div>
+                <p class="eyebrow">Store overview</p>
+                <h1>Dashboard</h1>
+                <p>A clear view of your products, orders and store activity.</p>
+              </div>
+            </header>
+
+            <div class="section-heading section-heading--spaced">
+              <h2>At a glance</h2>
+              <p class="section-heading__meta">Orders &amp; inventory</p>
+            </div>
+
+            <div class="stat-grid">
+              <article class="stat-card">
+                <div class="stat-card__head"><h3>Total orders</h3><span class="stat-card__icon"><svg class="icon" aria-hidden="true"><use href="#icon-clipboard"/></svg></span></div>
+                <p class="stat-card__value" id="stat-total-orders">0</p>
+                <p class="stat-card__note">All statuses</p>
+              </article>
+              <article class="stat-card">
+                <div class="stat-card__head"><h3>Pending orders</h3><span class="stat-card__icon stat-card__icon--amber"><svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg></span></div>
+                <p class="stat-card__value" id="stat-pending-orders">0</p>
+                <p class="stat-card__note">Waiting to be confirmed</p>
+              </article>
+              <article class="stat-card">
+                <div class="stat-card__head"><h3>Confirmed orders</h3><span class="stat-card__icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg></span></div>
+                <p class="stat-card__value" id="stat-confirmed-orders">0</p>
+                <p class="stat-card__note">Confirmed by the store</p>
+              </article>
+              <article class="stat-card">
+                <div class="stat-card__head"><h3>Completed orders</h3><span class="stat-card__icon"><svg class="icon" aria-hidden="true"><use href="#icon-check-circle"/></svg></span></div>
+                <p class="stat-card__value" id="stat-completed-orders">0</p>
+                <p class="stat-card__note">Delivered or picked up</p>
+              </article>
+              <article class="stat-card">
+                <div class="stat-card__head"><h3>Total products</h3><span class="stat-card__icon"><svg class="icon" aria-hidden="true"><use href="#icon-box"/></svg></span></div>
+                <p class="stat-card__value" id="stat-total-products">0</p>
+                <p class="stat-card__note">In the catalog</p>
+              </article>
+              <article class="stat-card">
+                <div class="stat-card__head"><h3>Low-stock products</h3><span class="stat-card__icon stat-card__icon--amber"><svg class="icon" aria-hidden="true"><use href="#icon-alert"/></svg></span></div>
+                <p class="stat-card__value" id="stat-low-stock">0</p>
+                <p class="stat-card__note">1 to 5 units remaining</p>
+              </article>
+              <article class="stat-card">
+                <div class="stat-card__head"><h3>Out-of-stock products</h3><span class="stat-card__icon stat-card__icon--red"><svg class="icon" aria-hidden="true"><use href="#icon-x-circle"/></svg></span></div>
+                <p class="stat-card__value" id="stat-out-of-stock">0</p>
+                <p class="stat-card__note">0 units remaining</p>
+              </article>
+              <article class="stat-card">
+                <div class="stat-card__head"><h3>Total sales</h3><span class="stat-card__icon"><svg class="icon" aria-hidden="true"><use href="#icon-trending-up"/></svg></span></div>
+                <p class="stat-card__value" id="stat-total-sales">₱0.00</p>
+                <p class="stat-card__note">Excludes cancelled orders</p>
+              </article>
+            </div>
+
+            <div class="panel-grid">
+              <section class="panel" aria-labelledby="sales-title">
+                <div class="panel__head"><h2 id="sales-title">Sales summary</h2></div>
+                <dl class="mini-stats">
+                  <div><dt>Revenue</dt><dd id="sales-revenue">₱0.00</dd></div>
+                  <div><dt>Orders counted</dt><dd id="sales-orders-count">0</dd></div>
+                  <div><dt>Average order</dt><dd id="sales-average">₱0.00</dd></div>
+                </dl>
+                <p class="panel__sub">Orders by status</p>
+                <div class="bars" id="sales-status-bars"></div>
+              </section>
+
+              <section class="panel" aria-labelledby="recent-title">
+                <div class="panel__head"><h2 id="recent-title">Recent orders</h2><a class="link" href="#/admin/orders">View all</a></div>
+                <ul class="recent-list" id="recent-orders"></ul>
+                <p class="panel__empty" id="recent-orders-empty" hidden>No orders yet. Orders placed by customers will appear here.</p>
+              </section>
+            </div>
+          </section>
+
+          <!-- ADMIN: PRODUCTS (CRUD) -->
+          <section class="view" id="view-admin-products" data-view="admin-products" hidden>
+            <header class="admin-heading">
+              <div>
+                <p class="eyebrow">Catalog</p>
+                <h1>Products</h1>
+                <p>Add, edit and remove the products customers see in the store.</p>
+              </div>
+              <div class="admin-heading__actions">
+                <button type="button" class="btn btn--outline" id="btn-connect-assets" hidden>
+                  <span>Connect assets folder</span>
+                </button>
+                <button type="button" class="btn btn--outline" id="btn-import-products">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-upload"/></svg>
+                  <span>Import</span>
+                </button>
+                <button type="button" class="btn btn--outline" id="btn-export-products">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>
+                  <span>Export</span>
+                </button>
+                <button type="button" class="btn btn--primary" id="btn-add-product">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>
+                  <span>Add product</span>
+                </button>
+              </div>
+            </header>
+
+            <div class="toolbar">
+              <div class="input-icon">
+                <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+                <input type="search" id="ap-search" placeholder="Search by name, SKU or subcategory..." aria-label="Search products">
+              </div>
+              <label class="sr-only" for="ap-category-filter">Filter by category</label>
+              <select id="ap-category-filter"><option value="">All categories</option></select>
+              <label class="sr-only" for="ap-subcategory-filter">Filter by subcategory</label>
+              <select id="ap-subcategory-filter"><option value="">All subcategories</option></select>
+              <p class="toolbar__count" id="ap-count" aria-live="polite"></p>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table" id="admin-products-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Image</th>
+                    <th scope="col">Product</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Stock</th>
+                    <th scope="col">Availability</th>
+                    <th scope="col" class="cell-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-products-body"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="ap-empty" hidden>
+              <svg class="icon icon--xl" aria-hidden="true"><use href="#icon-box"/></svg>
+              <h2>No products found</h2>
+              <p>Add a product or change your search.</p>
+            </div>
+          </section>
+
+          <!-- ADMIN: ORDERS -->
+          <section class="view" id="view-admin-orders" data-view="admin-orders" hidden>
+            <header class="admin-heading">
+              <div>
+                <p class="eyebrow">Fulfillment</p>
+                <h1>Orders</h1>
+                <p>Review customer orders and update their status.</p>
+              </div>
+            </header>
+
+            <div class="toolbar">
+              <div class="input-icon">
+                <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+                <input type="search" id="ao-search" placeholder="Search by order ID, name or email..." aria-label="Search orders">
+              </div>
+              <label class="sr-only" for="ao-status-filter">Filter by status</label>
+              <select id="ao-status-filter"><option value="">All statuses</option></select>
+              <p class="toolbar__count" id="ao-count" aria-live="polite"></p>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table data-table--orders" id="admin-orders-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Order</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Customer</th>
+                    <th scope="col">Items</th>
+                    <th scope="col">Payment</th>
+                    <th scope="col">Total</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="cell-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-orders-body"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="ao-empty" hidden>
+              <svg class="icon icon--xl" aria-hidden="true"><use href="#icon-clipboard"/></svg>
+              <h2>No orders found</h2>
+              <p>Orders placed by customers will appear here.</p>
+            </div>
+          </section>
+
+          <!-- ADMIN: ACCOUNTS -->
+          <section class="view" id="view-admin-accounts" data-view="admin-accounts" hidden>
+            <header class="admin-heading">
+              <div>
+                <p class="eyebrow">People</p>
+                <h1>Accounts</h1>
+                <p>See everyone who has registered at Neni Store and manage their roles.</p>
+              </div>
+            </header>
+
+            <div class="toolbar">
+              <div class="input-icon">
+                <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+                <input type="search" id="aa-search" placeholder="Search by username..." aria-label="Search accounts">
+              </div>
+              <label class="sr-only" for="aa-role-filter">Filter by role</label>
+              <select id="aa-role-filter"><option value="">All roles</option></select>
+              <label class="sr-only" for="aa-status-filter">Filter by status</label>
+              <select id="aa-status-filter">
+                <option value="">All statuses</option>
+                <option value="active">Active</option>
+                <option value="inactive">Deactivated</option>
+              </select>
+              <p class="toolbar__count" id="aa-count" aria-live="polite"></p>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table" id="admin-accounts-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Username</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Role</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Created</th>
+                    <th scope="col" class="cell-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-accounts-body"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="aa-empty" hidden>
+              <svg class="icon icon--xl" aria-hidden="true"><use href="#icon-users"/></svg>
+              <h2>No accounts found</h2>
+              <p>Try a different search or filter.</p>
+            </div>
+          </section>
+
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       DIALOGS  (any button with data-close-modal closes its dialog)
+       =================================================================== -->
+
+  <!-- Add / Edit product -->
+  <dialog class="modal modal--wide" id="product-modal" aria-labelledby="product-modal-title">
+    <form class="modal__form" id="product-form" novalidate>
+      <header class="modal__header">
+        <h2 id="product-modal-title">Add product</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </header>
+
+      <div class="modal__body">
+        <input type="hidden" id="pf-id">
+        <p class="notice notice--info" id="pf-staff-note" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg>
+          <span>Your role can update stock and availability only. The other fields are locked.</span>
+        </p>
+        <div class="form-grid">
+          <div class="field field--wide">
+            <label for="pf-name">Product name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="pf-name" maxlength="80" required>
+            <p class="field-error" data-error-for="pf-name" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="pf-category">Category <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="pf-category" list="category-options" maxlength="40" placeholder="Choose or type a new one" required>
+            <datalist id="category-options"></datalist>
+            <p class="field-error" data-error-for="pf-category" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="pf-subcategory">Subcategory <span class="optional">(optional)</span></label>
+            <select id="pf-subcategory"><option value="">No subcategory</option></select>
+            <p class="field-error" data-error-for="pf-subcategory" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="pf-sku">SKU / product code <span class="optional">(optional)</span></label>
+            <input type="text" id="pf-sku" maxlength="30">
+            <p class="field-error" data-error-for="pf-sku" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="pf-price">Price (₱) <span class="req" aria-hidden="true">*</span></label>
+            <input type="number" id="pf-price" min="0" step="0.01" inputmode="decimal" required>
+            <p class="field-error" data-error-for="pf-price" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="pf-stock">Available stock <span class="req" aria-hidden="true">*</span></label>
+            <input type="number" id="pf-stock" min="0" step="1" inputmode="numeric" required>
+            <p class="field-error" data-error-for="pf-stock" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="pf-availability">Availability</label>
+            <select id="pf-availability">
+              <option value="available">Available</option>
+              <option value="out_of_stock">Out of Stock</option>
+            </select>
+            <p class="field-error" data-error-for="pf-availability" role="alert"></p>
+          </div>
+
+          <div class="field field--wide">
+            <label for="pf-description">Description <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="pf-description" rows="3" maxlength="500" required></textarea>
+            <p class="field-error" data-error-for="pf-description" role="alert"></p>
+          </div>
+
+          <div class="field field--wide">
+            <label for="pf-image">Product image</label>
+            <div class="image-upload">
+              <div class="image-upload__preview">
+                <img id="pf-image-preview" src="" alt="Product image preview" hidden>
+                <span id="pf-image-placeholder">No image</span>
+              </div>
+              <div class="image-upload__controls">
+                <input type="file" id="pf-image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+                <p class="form-hint">JPG, JPEG, PNG or WEBP. Max size: <span id="pf-image-limit">2 MB</span>.</p>
+                <button type="button" class="btn btn--text btn--sm" id="btn-remove-image" hidden>Remove image</button>
+              </div>
+            </div>
+            <p class="field-error" data-error-for="pf-image" role="alert"></p>
+          </div>
+        </div>
+        <p class="form-error" id="pf-form-error" role="alert" hidden></p>
+      </div>
+
+      <footer class="modal__footer">
+        <button type="button" class="btn btn--outline" data-close-modal>Cancel</button>
+        <button type="submit" class="btn btn--primary" id="btn-product-save">Save product</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Order details + status update -->
+  <dialog class="modal modal--wide" id="order-modal" aria-labelledby="order-modal-title">
+    <div class="modal__form">
+      <header class="modal__header">
+        <div>
+          <p class="eyebrow">Order details</p>
+          <h2 id="order-modal-title"></h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </header>
+
+      <div class="modal__body">
+        <div class="order-detail-grid">
+          <section aria-labelledby="od-customer-title">
+            <h3 id="od-customer-title">Customer</h3>
+            <dl class="detail-list">
+              <div><dt>Name</dt><dd id="od-name"></dd></div>
+              <div><dt>Email</dt><dd id="od-email"></dd></div>
+              <div><dt>Contact number</dt><dd id="od-phone"></dd></div>
+              <div><dt>Order date</dt><dd id="od-date"></dd></div>
+              <div><dt>Payment method</dt><dd id="od-payment"></dd></div>
+              <div><dt id="od-address-label">Delivery address</dt><dd id="od-address"></dd></div>
+              <div><dt>Order notes</dt><dd id="od-notes"></dd></div>
+            </dl>
+          </section>
+
+          <section aria-labelledby="od-items-title">
+            <h3 id="od-items-title">Items ordered</h3>
+            <ul class="summary-list" id="od-items"></ul>
+            <dl class="summary-rows">
+              <div><dt>Subtotal</dt><dd id="od-subtotal"></dd></div>
+              <div><dt>Delivery fee</dt><dd id="od-delivery-fee"></dd></div>
+              <div class="summary-rows__total"><dt>Total</dt><dd id="od-total"></dd></div>
+            </dl>
+          </section>
+        </div>
+
+        <div class="field">
+          <label for="od-status">Order status</label>
+          <select id="od-status"></select>
+          <p class="form-hint">The customer's tracking page updates as soon as you save.</p>
+        </div>
+      </div>
+
+      <footer class="modal__footer">
+        <button type="button" class="btn btn--outline" data-close-modal>Close</button>
+        <button type="button" class="btn btn--primary" id="btn-order-save-status">Save status</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Account details + role / status -->
+  <dialog class="modal modal--wide" id="account-modal" aria-labelledby="account-modal-title">
+    <div class="modal__form">
+      <header class="modal__header">
+        <div>
+          <p class="eyebrow">Account details</p>
+          <h2 id="account-modal-title"></h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </header>
+
+      <div class="modal__body">
+        <div class="order-detail-grid">
+          <section aria-labelledby="am-info-title">
+            <h3 id="am-info-title">Account</h3>
+            <dl class="detail-list">
+              <div><dt>Username</dt><dd id="am-username"></dd></div>
+              <div><dt>Email</dt><dd id="am-email"></dd></div>
+              <div><dt>Status</dt><dd id="am-status"></dd></div>
+              <div><dt>Created</dt><dd id="am-created"></dd></div>
+              <div><dt>Orders placed</dt><dd id="am-order-count"></dd></div>
+            </dl>
+          </section>
+
+          <section aria-labelledby="am-orders-title">
+            <h3 id="am-orders-title">Order history</h3>
+            <ul class="recent-list" id="am-orders"></ul>
+            <p class="panel__empty" id="am-orders-empty" hidden>This account has not placed any orders.</p>
+          </section>
+        </div>
+
+        <div class="field">
+          <label for="am-role">Role</label>
+          <select id="am-role"></select>
+          <p class="form-hint" id="am-role-hint"></p>
+        </div>
+        <p class="form-error" id="am-error" role="alert" hidden></p>
+      </div>
+
+      <footer class="modal__footer">
+        <button type="button" class="btn btn--outline" data-close-modal>Close</button>
+        <button type="button" class="btn btn--danger-outline" id="btn-account-toggle-status">Deactivate account</button>
+        <button type="button" class="btn btn--primary" id="btn-account-save-role">Save role</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Import products (step 1: choose file, step 2: preview, step 3: result) -->
+  <dialog class="modal modal--wide" id="import-modal" aria-labelledby="import-modal-title">
+    <div class="modal__form">
+      <header class="modal__header">
+        <div>
+          <p class="eyebrow">Catalog</p>
+          <h2 id="import-modal-title">Import products</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </header>
+
+      <div class="modal__body">
+        <div id="imp-step-choose">
+          <div class="field">
+            <label for="imp-file">Product file (CSV or JSON)</label>
+            <input type="file" id="imp-file" accept=".csv,.json,text/csv,application/json">
+            <p class="form-hint">Use a file exported from this page, or start from the CSV template. Nothing is changed until you confirm.</p>
+            <p class="field-error" data-error-for="imp-file" role="alert"></p>
+          </div>
+
+          <fieldset class="option-list">
+            <legend class="import-legend">If a product already exists (same Product ID or SKU)</legend>
+            <label class="option" for="imp-mode-skip">
+              <input type="radio" name="imp-mode" id="imp-mode-skip" value="skip" checked>
+              <span class="option__text"><strong>Skip existing products</strong><small>Only add products that are not in the store yet.</small></span>
+            </label>
+            <label class="option" for="imp-mode-update">
+              <input type="radio" name="imp-mode" id="imp-mode-update" value="update">
+              <span class="option__text"><strong>Update matching products</strong><small>Replace the details of products that already exist. Past orders keep their saved copy.</small></span>
+            </label>
+          </fieldset>
+
+          <p class="import-template"><button type="button" class="btn btn--text" id="btn-download-template">Download CSV template</button></p>
+        </div>
+
+        <div id="imp-step-preview" hidden>
+          <p class="form-hint" id="imp-file-name"></p>
+          <div class="import-summary">
+            <div class="import-stat"><strong id="imp-count-total">0</strong><span>Detected</span></div>
+            <div class="import-stat"><strong id="imp-count-new">0</strong><span>New</span></div>
+            <div class="import-stat"><strong id="imp-count-existing">0</strong><span>Already in store</span></div>
+            <div class="import-stat import-stat--bad"><strong id="imp-count-invalid">0</strong><span>Invalid</span></div>
+          </div>
+          <p class="notice notice--info" id="imp-mode-note">
+            <svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg>
+            <span id="imp-mode-note-text"></span>
+          </p>
+          <div class="table-wrap import-table-wrap">
+            <table class="data-table" id="imp-preview-table">
+              <thead>
+                <tr>
+                  <th scope="col">Row</th>
+                  <th scope="col">Product</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Stock</th>
+                  <th scope="col">Result</th>
+                </tr>
+              </thead>
+              <tbody id="imp-preview-body"></tbody>
+            </table>
+          </div>
+          <p class="form-hint" id="imp-preview-more" hidden></p>
+        </div>
+
+        <div id="imp-step-result" hidden>
+          <p class="notice notice--success" id="imp-result-banner">
+            <svg class="icon" aria-hidden="true"><use href="#icon-check-circle"/></svg>
+            <span id="imp-result-text"></span>
+          </p>
+          <div class="import-summary">
+            <div class="import-stat"><strong id="imp-res-added">0</strong><span>Added</span></div>
+            <div class="import-stat"><strong id="imp-res-updated">0</strong><span>Updated</span></div>
+            <div class="import-stat"><strong id="imp-res-skipped">0</strong><span>Skipped</span></div>
+            <div class="import-stat import-stat--bad"><strong id="imp-res-failed">0</strong><span>Failed</span></div>
+          </div>
+          <div id="imp-failed-wrap" hidden>
+            <h3>Records that were not imported</h3>
+            <ul class="import-issues" id="imp-failed-list"></ul>
+          </div>
+        </div>
+
+        <p class="form-error" id="imp-error" role="alert" hidden></p>
+      </div>
+
+      <footer class="modal__footer">
+        <button type="button" class="btn btn--outline" id="btn-import-cancel" data-close-modal>Cancel</button>
+        <button type="button" class="btn btn--outline" id="btn-import-back" hidden>Choose another file</button>
+        <button type="button" class="btn btn--primary" id="btn-import-confirm" hidden>Import products</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Export products -->
+  <dialog class="modal modal--small" id="export-modal" aria-labelledby="export-modal-title">
+    <div class="modal__form">
+      <header class="modal__header">
+        <h2 id="export-modal-title">Export products</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </header>
+
+      <div class="modal__body">
+        <p class="export-summary" id="exp-summary"></p>
+        <fieldset class="option-list">
+          <legend class="sr-only">File format</legend>
+          <label class="option" for="exp-csv">
+            <input type="radio" name="exp-format" id="exp-csv" value="csv" checked>
+            <span class="option__icon"><svg class="icon" aria-hidden="true"><use href="#icon-clipboard"/></svg></span>
+            <span class="option__text"><strong>CSV</strong><small>Opens in Excel or Google Sheets. Images are saved as a reference only.</small></span>
+          </label>
+          <label class="option" for="exp-json">
+            <input type="radio" name="exp-format" id="exp-json" value="json">
+            <span class="option__icon"><svg class="icon" aria-hidden="true"><use href="#icon-box"/></svg></span>
+            <span class="option__text"><strong>JSON</strong><small>A full backup that includes the product images.</small></span>
+          </label>
+        </fieldset>
+      </div>
+
+      <footer class="modal__footer">
+        <button type="button" class="btn btn--outline" data-close-modal>Cancel</button>
+        <button type="button" class="btn btn--primary" id="btn-export-download">Download</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Confirmation dialog (delete product, change role, etc.) -->
+  <dialog class="modal modal--small" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <div class="modal__form">
+      <div class="modal__body">
+        <h2 id="confirm-title"></h2>
+        <p id="confirm-message"></p>
+      </div>
+      <footer class="modal__footer">
+        <button type="button" class="btn btn--outline" id="confirm-cancel">Cancel</button>
+        <button type="button" class="btn btn--danger" id="confirm-ok">Confirm</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Popup login modal (shown when a guest clicks Add to Cart or Buy now) -->
+  <dialog class="modal modal--small" id="login-modal" aria-labelledby="login-modal-title">
+    <div class="modal__form">
+      <header class="modal__header">
+        <h2 id="login-modal-title">Log in to continue</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </header>
+
+      <div class="modal__body">
+        <div id="modal-login-mode">
+          <p class="login__lead" id="login-modal-lead">Please log in first to add items to your cart.</p>
+
+          <form id="modal-login-form" novalidate aria-labelledby="login-modal-title">
+            <div class="field">
+              <label for="modal-login-email">Username or email</label>
+              <input type="text" id="modal-login-email" name="username" autocomplete="username" placeholder="Enter your username or email" autocapitalize="none" spellcheck="false" required>
+              <p class="field-error" data-error-for="modal-login-email" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="modal-login-password">Password</label>
+              <div class="input-group">
+                <input type="password" id="modal-login-password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+                <button type="button" class="input-group__btn" id="btn-toggle-modal-password" aria-label="Show password" aria-pressed="false">
+                  <svg class="icon" aria-hidden="true"><use id="modal-password-toggle-icon" href="#icon-eye"/></svg>
+                </button>
+              </div>
+              <p class="field-error" data-error-for="modal-login-password" role="alert"></p>
+            </div>
+
+            <p class="form-error" id="modal-login-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn--primary btn--block" id="btn-modal-login">Log in</button>
+          </form>
+
+          <p class="login__switch">New to Neni Store? <button type="button" class="btn btn--text" id="btn-modal-show-register">Create an account</button></p>
+        </div>
+
+        <div id="modal-register-mode" hidden>
+          <p class="login__lead">Choose a username and a password. You don't need an email address.</p>
+
+          <form id="modal-register-form" novalidate aria-labelledby="login-modal-title">
+            <div class="field">
+              <label for="modal-reg-username">Username</label>
+              <input type="text" id="modal-reg-username" name="new-username" autocomplete="username" maxlength="20" placeholder="Choose a username" autocapitalize="none" spellcheck="false" required>
+              <p class="form-hint">3 to 20 characters: letters, numbers, underscore or dot.</p>
+              <p class="field-error" data-error-for="modal-reg-username" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="modal-reg-password">Password</label>
+              <div class="input-group">
+                <input type="password" id="modal-reg-password" name="new-password" autocomplete="new-password" placeholder="Create a password" required>
+                <button type="button" class="input-group__btn" id="btn-toggle-modal-reg-password" aria-label="Show password" aria-pressed="false">
+                  <svg class="icon" aria-hidden="true"><use id="modal-reg-password-toggle-icon" href="#icon-eye"/></svg>
+                </button>
+              </div>
+              <p class="form-hint">At least 8 characters, with a letter and a number.</p>
+              <p class="field-error" data-error-for="modal-reg-password" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="modal-reg-confirm">Confirm password</label>
+              <input type="password" id="modal-reg-confirm" name="confirm-password" autocomplete="new-password" placeholder="Type your password again" required>
+              <p class="field-error" data-error-for="modal-reg-confirm" role="alert"></p>
+            </div>
+
+            <p class="form-error" id="modal-register-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn--primary btn--block" id="btn-modal-register">Create account</button>
+          </form>
+
+          <p class="login__switch">Already have an account? <button type="button" class="btn btn--text" id="btn-modal-show-login">Log in</button></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast notifications -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- ===================================================================
+       TEMPLATES (cloned by script.js; elements are found with data-role)
+       =================================================================== -->
+
+  <template id="tpl-product-card">
+    <article class="product-card" data-product-id="">
+      <a class="product-card__media" data-role="media-link">
+        <img class="product-card__img" data-role="image" src="" alt="" loading="lazy" width="320" height="320">
+        <span class="badge" data-role="badge" hidden></span>
+      </a>
+      <div class="product-card__body">
+        <p class="product-card__category" data-role="category"></p>
+        <h3 class="product-card__name"><a data-role="name"></a></h3>
+        <p class="product-card__price" data-role="price"></p>
+        <p class="product-card__stock" data-role="stock"></p>
+        <button type="button" class="btn btn--primary btn--block" data-role="add">Add to Cart</button>
+      </div>
+    </article>
+  </template>
+
+  <template id="tpl-cart-item">
+    <li class="cart-item" data-product-id="">
+      <a class="cart-item__media" data-role="media-link"><img data-role="image" src="" alt="" width="88" height="88"></a>
+      <div class="cart-item__info">
+        <h3 class="cart-item__name"><a data-role="name"></a></h3>
+        <p class="cart-item__unit" data-role="unit-price"></p>
+        <p class="cart-item__warning" data-role="warning" hidden></p>
+      </div>
+      <div class="qty" role="group" aria-label="Quantity">
+        <button type="button" class="qty__btn" data-role="minus" aria-label="Decrease quantity"><svg class="icon" aria-hidden="true"><use href="#icon-minus"/></svg></button>
+        <input type="number" class="qty__input" data-role="qty" min="1" inputmode="numeric" aria-label="Quantity">
+        <button type="button" class="qty__btn" data-role="plus" aria-label="Increase quantity"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+      </div>
+      <p class="cart-item__subtotal" data-role="subtotal"></p>
+      <button type="button" class="icon-btn" data-role="remove" aria-label="Remove item"><svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg></button>
+    </li>
+  </template>
+
+  <!-- Read-only line item: used by checkout overview, order tracking and the admin order dialog -->
+  <template id="tpl-summary-item">
+    <li class="summary-item">
+      <img class="summary-item__img" data-role="image" src="" alt="" width="48" height="48">
+      <div class="summary-item__info">
+        <p class="summary-item__name" data-role="name"></p>
+        <p class="summary-item__unit" data-role="unit-price"></p>
+      </div>
+      <span class="summary-item__qty" data-role="qty"></span>
+      <p class="summary-item__total" data-role="subtotal"></p>
+    </li>
+  </template>
+
+  <template id="tpl-order-card">
+    <li class="order-card" data-order-id="">
+      <div class="order-card__head">
+        <div>
+          <p class="order-card__id" data-role="id"></p>
+          <p class="order-card__date" data-role="date"></p>
+        </div>
+        <span class="status-badge" data-role="status"></span>
+      </div>
+      <p class="order-card__items" data-role="items"></p>
+      <div class="order-card__foot">
+        <p class="order-card__total" data-role="total"></p>
+        <a class="btn btn--outline btn--sm" data-role="track">Track order</a>
+      </div>
+    </li>
+  </template>
+
+  <template id="tpl-timeline-step">
+    <li class="timeline__step" data-state="upcoming">
+      <span class="timeline__marker" aria-hidden="true"></span>
+      <div class="timeline__body">
+        <p class="timeline__title" data-role="title"></p>
+        <p class="timeline__desc" data-role="desc"></p>
+        <p class="timeline__time" data-role="time"></p>
+      </div>
+    </li>
+  </template>
+
+  <template id="tpl-admin-product-row">
+    <tr data-product-id="">
+      <td data-label="Image"><img class="thumb" data-role="image" src="" alt="" width="48" height="48"></td>
+      <td data-label="Product"><p class="cell-title" data-role="name"></p><p class="cell-sub" data-role="sku"></p></td>
+      <td data-label="Category"><span data-role="category"></span><span class="cell-sub" data-role="subcategory"></span></td>
+      <td data-label="Price" data-role="price"></td>
+      <td data-label="Stock" data-role="stock"></td>
+      <td data-label="Availability"><span class="status-badge" data-role="availability"></span></td>
+      <td class="cell-actions">
+        <button type="button" class="btn btn--outline btn--sm" data-action="edit"><svg class="icon" aria-hidden="true"><use href="#icon-pencil"/></svg><span>Edit</span></button>
+        <button type="button" class="btn btn--danger-outline btn--sm" data-action="delete"><svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg><span>Delete</span></button>
+      </td>
+    </tr>
+  </template>
+
+  <template id="tpl-admin-order-row">
+    <tr data-order-id="">
+      <td data-label="Order" data-role="id"></td>
+      <td data-label="Date" data-role="date"></td>
+      <td data-label="Customer"><p class="cell-title" data-role="customer"></p><p class="cell-sub" data-role="email"></p></td>
+      <td data-label="Items" data-role="items"></td>
+      <td data-label="Payment" data-role="payment"></td>
+      <td data-label="Total" data-role="total"></td>
+      <td data-label="Status"><span class="status-badge" data-role="status"></span></td>
+      <td class="cell-actions"><button type="button" class="btn btn--outline btn--sm" data-action="view">View</button></td>
+    </tr>
+  </template>
+
+  <template id="tpl-recent-order">
+    <li>
+      <button type="button" class="recent-order" data-role="open">
+        <span class="recent-order__main">
+          <span class="cell-title" data-role="id"></span>
+          <span class="cell-sub" data-role="meta"></span>
+        </span>
+        <span class="recent-order__side">
+          <span class="recent-order__total" data-role="total"></span>
+          <span class="status-badge" data-role="status"></span>
+        </span>
+      </button>
+    </li>
+  </template>
+
+  <template id="tpl-admin-account-row">
+    <tr data-account-id="">
+      <td data-label="Username"><p class="cell-title" data-role="username"></p></td>
+      <td data-label="Email" data-role="email"></td>
+      <td data-label="Role"><span class="status-badge" data-role="role"></span></td>
+      <td data-label="Status"><span class="status-badge" data-role="status"></span></td>
+      <td data-label="Created" data-role="created"></td>
+      <td class="cell-actions"><button type="button" class="btn btn--outline btn--sm" data-action="view">View</button></td>
+    </tr>
+  </template>
+
+  <template id="tpl-import-row">
+    <tr data-state="">
+      <td data-label="Row" data-role="row"></td>
+      <td data-label="Product"><p class="cell-title" data-role="name"></p><p class="cell-sub" data-role="sku"></p></td>
+      <td data-label="Category"><span data-role="category"></span><span class="cell-sub" data-role="subcategory"></span></td>
+      <td data-label="Price" data-role="price"></td>
+      <td data-label="Stock" data-role="stock"></td>
+      <td data-label="Result"><span class="status-badge" data-role="result"></span><p class="cell-sub" data-role="note"></p></td>
+    </tr>
+  </template>
+
+<script src="admin-config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

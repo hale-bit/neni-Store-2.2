@@ -1,0 +1,16 @@
+{
+  "isSample": false,
+  "imageId": "img_mx70gfxxqihw1r",
+  "name": "Nestle Milo 24g",
+  "categoryId": "cat_drinks",
+  "subcategoryId": "sub_milk-milk-powder",
+  "sku": "4800361413480",
+  "price": 12,
+  "stock": 20,
+  "availability": "available",
+  "description": "Milo Choco Malt Milk Drink",
+  "image": "assets/images/4800361413480.png",
+  "id": "p_mx70gfydahh3x0",
+  "createdAt": "2026-12-03T03:44:17.605Z",
+  "updatedAt": "2026-12-03T03:44:17.605Z"
+}
